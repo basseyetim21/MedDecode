@@ -10,11 +10,10 @@
   <nav class="navbar">
     <a class="brand" href="index.html">
       <img src="assets/project%20logo.webp" alt="MedDecode Logo" />
-      <span>MedDecode</span>
     </a>
     <div class="nav-links">
-      <a href="index.html" class="active">Login</a>
-      <a href="translator.html">Translator</a>
+      <a id="auth-toggle-btn" href="#auth-form" class="active auth-toggle-btn secondary" data-signed-in="false">Log In</a>
+      <a href="transcriber.html">Transcriber</a>
       <a href="contact.html">Contact</a>
     </div>
   </nav>
@@ -31,7 +30,7 @@
       <form id="auth-form">
         <div class="form-group">
           <label for="email">Email Address</label>
-          <input type="email" id="email" required autocomplete="email" placeholder="patient@example.com" />
+          <input type="email" id="email" required autocomplete="email" placeholder="user@email.com" />
         </div>
 
         <div class="form-group">
@@ -41,11 +40,12 @@
 
         <div class="btn-row">
           <button type="submit" id="login-btn">Log In</button>
+          <button type="button" id="guest-btn" class="secondary">Continue as Guest</button>
           <button type="button" id="signup-btn" class="secondary">Create Account</button>
         </div>
       </form>
 
-      <div id="auth-status" class="status-msg" role="alert"></div>
+      <div id="auth-status" class="status-msg" role="status" aria-live="polite" aria-atomic="true"></div>
     </section>
   </main>
 
@@ -54,5 +54,6 @@
   </footer>
 
   <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/auth-ui.js"></script>
 </body>
 </html>

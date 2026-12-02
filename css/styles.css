@@ -22,13 +22,56 @@
 
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   line-height: 1.6;
+  isolation: isolate;
+}
+
+/* Constant full-screen background image across all pages */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+  background-image:
+    linear-gradient(rgba(244, 248, 251, 0.78), rgba(244, 248, 251, 0.78)),
+    url("../assets/background%20image.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Optional subtle cross pattern only when authenticated */
+body.is-authenticated::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(0deg, transparent 43%, rgba(13, 148, 136, 0.24) 43%, rgba(13, 148, 136, 0.24) 57%, transparent 57%),
+    linear-gradient(90deg, transparent 43%, rgba(13, 148, 136, 0.24) 43%, rgba(13, 148, 136, 0.24) 57%, transparent 57%);
+  background-size: 76px 76px;
+  background-repeat: repeat;
+  animation: medical-cross-drift 48s linear infinite;
+}
+
+@keyframes medical-cross-drift {
+  to { background-position: 76px 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.is-authenticated::after {
+    animation: none;
+  }
 }
 
 .navbar {
-  background: var(--surface);
+  background: #0000cd;
   border-bottom: 1px solid var(--border);
   padding: 0.9rem 1.5rem;
   display: flex;
@@ -36,6 +79,15 @@ body {
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+.navbar .nav-links > a {
+  color: #fff;
+}
+
+.navbar .nav-links > a.secondary {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .brand {
@@ -196,12 +248,15 @@ button.secondary:hover {
 
 .result-box {
   white-space: pre-wrap;
-  background: #f8fbfe;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  overflow-wrap: anywhere;
+  min-height: 5rem;
   padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  background: #f8fafc;
+  color: #1f2937;
+  line-height: 1.6;
   margin-top: 1rem;
-  min-height: 120px;
 }
 
 .site-footer {
@@ -210,3 +265,116 @@ button.secondary:hover {
   font-size: 0.85rem;
   padding: 2rem 1rem;
 }
+
+.navbar .brand img {
+  height: 58px;
+  width: auto;
+  max-width: min(260px, 60vw);
+  object-fit: contain;
+}
+
+.navbar .brand span {
+  display: none;
+}
+
+.navbar .auth-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.word-count {
+  margin-top: 0.35rem;
+  color: #475569;
+  font-size: 0.875rem;
+}
+
+.word-count.limit-reached {
+  color: #9f1239;
+  font-weight: 600;
+}
+
+.contact-confidential-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.75rem;
+  min-height: 2.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: 0.4rem;
+  background-color: #1e40af;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: default;
+}
+
+.feedback-word-count {
+  margin-top: 0.35rem;
+  color: #475569;
+  font-size: 0.875rem;
+}
+
+.feedback-word-count.limit-reached {
+  color: #9f1239;
+  font-weight: 600;
+}
+
+/* Use the navbar blue consistently for call-to-action buttons. */
+button,
+button.secondary,
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+.btn,
+.btn.secondary,
+a.btn,
+a.button {
+  background-color: #0000cd;
+  border-color: #0000cd;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Keep text legible throughout every page and form control. */
+body,
+body * {
+  font-weight: 700;
+}
+
+/* Selected, pressed, or busy CTAs stay readable while appearing subdued. */
+button:active,
+button.active,
+button[aria-pressed="true"],
+button[aria-busy="true"],
+.btn:active,
+.btn.active,
+.btn[aria-pressed="true"],
+.btn[aria-busy="true"],
+a.btn:active,
+a.btn.active,
+a.button:active,
+a.button.active,
+.navbar .nav-links > a:active,
+.navbar .nav-links > a.active,
+.navbar .nav-links > a[aria-pressed="true"],
+.navbar .nav-links > a[aria-busy="true"] {
+  opacity: 0.88;
+  filter: brightness(0.88);
+}
+
+button:focus-visible,
+.btn:focus-visible,
+a.btn:focus-visible,
+a.button:focus-visible,
+.navbar .nav-links > a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+

@@ -13,8 +13,8 @@
       <span>MedDecode</span>
     </a>
     <div class="nav-links">
-      <a href="index.html">Login</a>
-      <a href="translator.html">Translator</a>
+      <a id="auth-toggle-btn" href="index.html" class="auth-toggle-btn secondary" data-signed-in="false">Log In</a>
+      <a href="transcriber.html">Transcriber</a>
       <a href="contact.html" class="active">Contact</a>
     </div>
   </nav>
@@ -25,7 +25,7 @@
     </div>
 
     <section class="card">
-      <h1>Contact & Feedback</h1>
+      <h1>We'd Love to Hear From You</h1>
       <p class="subtitle">Have feedback about MedDecode or questions about the project? Send a message below.</p>
 
       <form id="contact-form">
@@ -56,5 +56,8 @@
   </footer>
 
   <script type="module" src="js/contact.js"></script>
+  <script type="module" src="js/contact-note.js"></script>
+  <script type="module" src="js/contact-word-limit.js"></script>
+  <script type="module" src="js/auth-ui.js"></script>
 </body>
 </html>

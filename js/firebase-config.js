@@ -1,8 +1,6 @@
 // Import the functions you need from the SDKs you need
 
-import { initializeApp } from "firebase/app";
-
-import { getAnalytics } from "firebase/analytics";
+// Auth initializes Firebase with the browser SDK imported in auth.js.
 
 // TODO: Add SDKs for Firebase products that you want to use
 
@@ -13,7 +11,7 @@ import { getAnalytics } from "firebase/analytics";
 
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 
-const firebaseConfig = {
+export const firebaseConfig = {
 
   apiKey: "AIzaSyC5MV4gEnbTy43xqF83lDdTtyVE4HUEWWY",
 
@@ -34,6 +32,4 @@ const firebaseConfig = {
 
 // Initialize Firebase
 
-const app = initializeApp(firebaseConfig);
 
-const analytics = getAnalytics(app);

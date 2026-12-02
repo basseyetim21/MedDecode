@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedDecode — Prescription & Medical Term Transcriber</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="transcriber.html">
+      <img src="assets/project%20logo.webp" alt="MedDecode Logo" />
+    </a>
+    <div class="nav-links">
+      <a id="auth-toggle-btn" href="index.html" class="auth-toggle-btn secondary" data-signed-in="false">Log In</a>
+      <a href="transcriber.html" class="active">Transcriber</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="disclaimer-banner" role="note">
+      <strong>Educational Disclaimer:</strong> AI-generated explanations may be incomplete or inaccurate. Always confirm medication instructions, dosages, and potential interactions with your doctor or pharmacist. In an emergency, call your local emergency number immediately.
+    </div>
+
+    <section class="card">
+      <h1>Prescription & Medical Term Transcriber</h1>
+      <p class="subtitle" id="user-greeting">Checking session...</p>
+
+      <form id="translate-form">
+        <div class="form-group">
+          <label for="medical-input">Prescription Text or Medical Term</label>
+          <textarea id="medical-input" required placeholder="Example: Amoxicillin 500 mg PO TID x 7 days or 'hyperlipidemia'"></textarea>
+          <div id="transcribe-word-count" class="word-count">0 / 500 words</div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" id="explain-btn">Click to Transcribe</button>
+          <button type="button" id="stop-transcribe-btn" class="secondary" disabled>Stop Transcribe</button>
+        </div>
+      </form>
+
+      <div id="ollama-status" class="status-msg" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div id="explanation-output" class="result-box">Your plain-language explanation will appear here.</div>
+      <div id="explanation-word-count" class="word-count" aria-live="polite">0 / 500 words</div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    MedDecode • Educational Medical Term & Prescription Helper
+  </footer>
+
+  <script type="module" src="js/transcriber-api.js"></script>
+  <script type="module" src="js/transcriber.js"></script>
+  <script type="module" src="js/transcriber-ui.js"></script>
+  <script type="module" src="js/auth-ui.js"></script>
+</body>
+</html>
