@@ -90,6 +90,52 @@ body.is-authenticated::after {
   border-color: rgba(255, 255, 255, 0.55);
 }
 
+.navbar .nav-brand-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.navbar .nav-back-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar .nav-back-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.navbar .nav-back-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .navbar > .nav-links {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
 .brand {
   display: flex;
   align-items: center;

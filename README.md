@@ -1,3 +1,4 @@
+**Live App:** https://meddecode-444e4.web.app
 # MedDecode — Prescription & Medical Term Transcriber
 
 **Author:** Bassey Etim
