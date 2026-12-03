@@ -36,12 +36,18 @@
 
         <div class="btn-row">
           <button type="submit" id="explain-btn">Click to Transcribe</button>
+          <button type="button" id="upload-image-btn" class="secondary">Upload File</button>
           <button type="button" id="stop-transcribe-btn" class="secondary" disabled>Stop Transcribe</button>
+          <button type="button" id="hf-simplify-btn" class="secondary">Simplifier Summary</button>
         </div>
+        <input type="file" id="medical-image-input" accept="image/*" hidden />
+        <p class="subtitle">Choose an image from your device or take a photo on your phone.</p>
       </form>
 
       <div id="ollama-status" class="status-msg" role="status" aria-live="polite" aria-atomic="true"></div>
       <div id="explanation-output" class="result-box">Your plain-language explanation will appear here.</div>
+      <div id="hf-status" class="status-msg" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div id="hf-output" class="result-box" aria-live="polite"></div>
       <div id="explanation-word-count" class="word-count" aria-live="polite">0 / 500 words</div>
     </section>
 
@@ -55,5 +61,7 @@
   <script type="module" src="js/transcriber.js"></script>
   <script type="module" src="js/transcriber-ui.js"></script>
   <script type="module" src="js/auth-ui.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script type="module" src="js/transcriber-upload.js"></script>
 </body>
 </html>

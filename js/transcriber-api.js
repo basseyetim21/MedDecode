@@ -283,4 +283,60 @@ export async function lookupMedicalTerm(term, signal, onProgress) {
   };
 }
 
+let hfSummarizer = null;
+let hfSummarizerPromise = null;
+
+function describeHuggingFaceProgress(progress) {
+  if (progress?.status === "progress" && Number.isFinite(progress.progress)) {
+    const file = progress.file ? ` ${progress.file}` : "";
+    return `Downloading Hugging Face model${file} — ${Math.round(progress.progress)}%`;
+  }
+  if (progress?.status === "done") return "Model file downloaded; preparing the summarizer…";
+  if (progress?.status === "ready") return "Hugging Face summarizer is ready.";
+  return "Loading Hugging Face summarization model…";
+}
+
+async function getHuggingFaceSummarizer(onProgress) {
+  if (hfSummarizer) {
+    onProgress?.("Hugging Face model is ready (cached). Summarizing…");
+    return hfSummarizer;
+  }
+
+  if (!hfSummarizerPromise) {
+    hfSummarizerPromise = (async () => {
+      const { pipeline } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
+      return pipeline("summarization", "Xenova/distilbart-cnn-6-6", {
+        progress_callback: (progress) => onProgress?.(describeHuggingFaceProgress(progress))
+      });
+    })().then((summarizer) => {
+      hfSummarizer = summarizer;
+      return summarizer;
+    }).catch((error) => {
+      hfSummarizerPromise = null;
+      throw error;
+    });
+  }
+
+  onProgress?.("Downloading/loading Hugging Face model. The first run may take a little while…");
+  return hfSummarizerPromise;
+}
+
+export async function simplifyTextWithHuggingFace(text, onProgress) {
+  if (typeof text !== "string" || !text.trim()) {
+    throw new Error("There is no explanation text to summarize yet.");
+  }
+
+  const summarizer = await getHuggingFaceSummarizer(onProgress);
+  onProgress?.("Summarizing the explanation on this device…");
+  const result = await summarizer(text.trim(), {
+    max_new_tokens: 90,
+    min_length: 20
+  });
+  const summary = Array.isArray(result) ? result[0]?.summary_text : result?.summary_text;
+  if (typeof summary !== "string" || !summary.trim()) {
+    throw new Error("The summarizer did not return a summary.");
+  }
+  return summary.trim();
+}
+
 export { wordLimit };

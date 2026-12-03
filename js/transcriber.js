@@ -1,5 +1,5 @@
-import { requireAuth, signOutCurrentUser } from "./auth.js";
-import { countWords, lookupMedicalTerm, wordLimit } from "./transcriber-api.js";
+import { signOutCurrentUser } from "./auth.js";
+import { countWords, lookupMedicalTerm, simplifyTextWithHuggingFace, wordLimit } from "./transcriber-api.js";
 
 const greetingEl = document.getElementById("user-greeting");
 const logoutBtn = document.getElementById("logout-btn");
@@ -10,6 +10,9 @@ const stopButton = document.getElementById("stop-transcribe-btn");
 const statusEl = document.getElementById("ollama-status");
 const outputEl = document.getElementById("explanation-output");
 const outputCountEl = document.getElementById("explanation-word-count");
+const hfButton = document.getElementById("hf-simplify-btn");
+const hfStatus = document.getElementById("hf-status");
+const hfOutput = document.getElementById("hf-output");
 
 let activeController = null;
 
@@ -31,13 +34,6 @@ function setOutput(text) {
 if (greetingEl && (!greetingEl.textContent.trim() || /checking session/i.test(greetingEl.textContent))) {
   greetingEl.textContent = "Local / Guest mode — ready to transcribe medical terms";
 }
-
-requireAuth((user) => {
-  if (greetingEl && user) {
-    const identity = user.isAnonymous ? "Guest session" : `Signed in as ${user.email}`;
-    greetingEl.textContent = `${identity}. Enter a prescription or medical term below.`;
-  }
-});
 
 logoutBtn?.addEventListener("click", async () => {
   logoutBtn.disabled = true;
@@ -183,4 +179,55 @@ stopButton?.addEventListener("click", () => {
   if (!activeController) return;
   stopButton.disabled = true;
   activeController.abort();
+});
+
+hfButton?.addEventListener("click", async () => {
+  const currentOutput = outputEl?.textContent.trim() || "";
+  const isPlaceholderOrError = !currentOutput
+    || currentOutput === "Your plain-language explanation will appear here."
+    || /^(?:could not complete|no matching medication information|transcription stopped|preparing your transcription)/i.test(currentOutput);
+  const sourceText = isPlaceholderOrError ? input?.value.trim() || "" : currentOutput;
+
+  if (!sourceText) {
+    if (hfStatus) {
+      hfStatus.textContent = "Enter text or generate an explanation before simplifying it.";
+      hfStatus.className = "status-msg error";
+    }
+    if (hfOutput) hfOutput.textContent = "";
+    return;
+  }
+
+  if (hfButton) {
+    hfButton.disabled = true;
+    hfButton.setAttribute("aria-busy", "true");
+  }
+  if (hfOutput) hfOutput.textContent = "";
+  if (hfStatus) {
+    hfStatus.textContent = "Loading Hugging Face summarizer…";
+    hfStatus.className = "status-msg info";
+  }
+
+  try {
+    const summary = await simplifyTextWithHuggingFace(sourceText, (message) => {
+      if (!hfStatus) return;
+      hfStatus.textContent = message;
+      hfStatus.className = "status-msg info";
+    });
+    if (hfOutput) hfOutput.textContent = summary;
+    if (hfStatus) {
+      hfStatus.textContent = "Summary ready.";
+      hfStatus.className = "status-msg info";
+    }
+  } catch (error) {
+    if (hfOutput) hfOutput.textContent = "";
+    if (hfStatus) {
+      hfStatus.textContent = `Could not simplify the text: ${error.message}`;
+      hfStatus.className = "status-msg error";
+    }
+  } finally {
+    if (hfButton) {
+      hfButton.disabled = false;
+      hfButton.removeAttribute("aria-busy");
+    }
+  }
 });
